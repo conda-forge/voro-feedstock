@@ -1,5 +1,5 @@
 {% set name = "voro" %}
-{% set version = "0.4.6" %}
+{% set version = "0.5.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://github.com/chr1shr/{{ name }}/archive/v{{ version }}.tar.gz
-  sha256: e1eb9c1f5a393604f2ca56e935b7e850644f7a3a18f5a85a5b2617f51fc70343
+  sha256: a9715e5724aa2acc0fdb1557d451c79e112426cadd32be3dc38114ea7b227da7
   patches:
     - config.patch
 
@@ -15,11 +15,12 @@ build:
   number: 0
   run_exports:
     - {{ pin_subpackage('voro', max_pin='x') }}
-  skip: True  # [win]
+  skip: true  # [win]
 
 requirements:
   build:
     - {{ compiler('cxx') }}
+    - {{ stdlib("c") }}
     - make
     - libtool  # [not win]
 
